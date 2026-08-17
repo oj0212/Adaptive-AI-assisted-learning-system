@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><style>
+  :root{--teal:#14463a;--teal2:#36b390;--bg:#f5f9f7;--mut:#6a7681}
+  *{box-sizing:border-box}
+  body{width:270px;margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2328}
+  .head{background:var(--teal);color:#fff;padding:12px 14px}
+  .head h1{margin:0;font-size:14px}
+  .head .s{font-size:10px;opacity:.8}
+  .body{padding:12px 14px}
+  .row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#c0392b}
+  .dot.on{background:var(--teal2)}.dot.paused{background:#e0a800}
+  .st{font-size:12px;font-weight:600}
+  .mini{font-size:11px;color:var(--mut);margin-bottom:10px}
+  .toggle{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 0;border-top:1px solid #eef2f0}
+  .sw{position:relative;width:36px;height:20px}.sw input{display:none}
+  .sl{position:absolute;inset:0;background:#ccc;border-radius:20px;transition:.2s}
+  .sl:before{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  input:checked+.sl{background:var(--teal2)}input:checked+.sl:before{transform:translateX(16px)}
+  a{display:block;font-size:11px;color:var(--teal2);text-align:center;margin-top:8px;cursor:pointer;text-decoration:none}
+  .warn{font-size:11px;color:#b4691a;background:#fff6e8;border:1px solid #f0dcc0;border-radius:8px;padding:7px 9px;margin-bottom:10px}
+  .warn.err{color:#b4231a;background:#fdeceb;border-color:#f0c4c0}
+</style></head><body>
+  <div class="head"><h1>LearnLog</h1><div class="s">AI learning study</div></div>
+  <div class="body">
+    <div class="warn" id="loginwarn" style="display:none">Not signed in. Open settings to sign in before the study.</div>
+    <div class="row"><span class="dot" id="dot"></span><span class="st" id="st">…</span></div>
+    <div class="mini" id="mini"></div>
+    <div class="toggle" id="pauserow"><span>Pause recording</span><label class="sw"><input type="checkbox" id="pause"><span class="sl"></span></label></div>
+    <a id="opts">Sign in, consent &amp; my data →</a>
+  </div>
+  <script src="popup.js"></script>
+</body></html>

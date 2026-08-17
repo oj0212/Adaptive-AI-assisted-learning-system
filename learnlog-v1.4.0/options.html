@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>LearnLog — Settings</title><style>
+  :root{--teal:#14463a;--teal2:#36b390;--bg:#f5f9f7;--mut:#6a7681;--line:#e6ece9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2328;background:var(--bg)}
+  .wrap{max-width:760px;margin:0 auto;padding:24px}
+  h1{font-size:20px;margin:0 0 4px}.sub{color:var(--mut);font-size:13px;margin-bottom:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  .card h2{font-size:15px;margin:0 0 10px}
+  label{font-size:13px;display:block;margin:8px 0 4px;color:#333}
+  input[type=email],input[type=password],input[type=text]{width:100%;padding:9px;border:1px solid #d3dbd7;border-radius:9px;font-size:14px}
+  .btn{appearance:none;border:1px solid #cdd6d1;background:#f4f7f5;border-radius:9px;padding:9px 14px;font-size:13px;cursor:pointer;margin-top:10px}
+  .btn:hover{background:#eaefec}
+  .btn.primary{background:var(--teal2);border-color:var(--teal2);color:#fff}
+  .btn.primary:hover{filter:brightness(.96)}
+  .btn.danger{color:#b4231a;border-color:#e6b7b2;background:#fdf3f2}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .pill{font-size:11px;padding:3px 9px;border-radius:20px;background:#eee;color:#555}
+  .pill.on{background:#e3f6ee;color:#1a7f56}.pill.off{background:#fdeceb;color:#b4231a}
+  .msg{font-size:12px;color:var(--mut);margin-top:8px;min-height:16px}
+  .chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{color:var(--mut);font-weight:600}
+  .tiny{font-size:11px;color:var(--mut)}
+  .hide{display:none}
+  .topics li{font-size:13px;margin:3px 0}
+  code{background:#f0f3f1;padding:1px 5px;border-radius:5px;font-size:12px}
+</style></head><body><div class="wrap">
+  <h1>LearnLog Settings</h1>
+  <div class="sub">Sign in, give consent, manage topics, and view or download your own data.</div>
+
+  <!-- AUTH -->
+  <div class="card" id="authCard">
+    <h2>Account</h2>
+    <div id="loggedOut">
+      <div class="tiny">Sign in with the credentials your study coordinator gave you. The same login works on any browser or device and keeps your data under one participant ID.</div>
+      <div class="grid">
+        <div><label>Email</label><input type="email" id="email" autocomplete="username"></div>
+        <div><label>Password</label><input type="password" id="password" autocomplete="current-password"></div>
+      </div>
+      <label>Study ID</label>
+      <input type="text" id="studyId" placeholder="e.g. btech-2026" autocomplete="off">
+      <div class="tiny">Given to you by your study coordinator. It decides which topics and contexts you see, so enter it exactly as provided.</div>
+      <div class="row">
+        <button class="btn primary" id="loginBtn">Sign in</button>
+        <button class="btn" id="signupBtn">Create account</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </div>
+    <div id="loggedIn" class="hide">
+      <div class="row"><span>Signed in as <b id="whoami">—</b></span><span class="pill on">Active</span></div>
+      <div class="row"><span class="tiny">Study group:</span><span class="pill" id="pStudy">—</span></div>
+      <button class="btn danger" id="logoutBtn">Sign out</button>
+      <div class="msg" id="authMsg2"></div>
+    </div>
+  </div>
+
+  <!-- CONSENT -->
+  <div class="card" id="consentCard">
+    <h2>Study consent</h2>
+    <div class="chk">
+      <input type="checkbox" id="consent">
+      <label for="consent" style="margin:0">I consent to LearnLog recording my AI-chat interactions for this research study. Recording happens only for chats I explicitly choose to log, and I can view or delete my data at any time.</label>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="saveConsent">Save consent</button>
+      <button class="btn" id="withdraw">Withdraw consent</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <span class="tiny">Status:</span>
+      <span class="pill" id="pConsent">—</span>
+      <span class="pill" id="pRec">—</span>
+      <span class="pill" id="pBackend">—</span>
+    </div>
+    <div class="msg" id="consentMsg"></div>
+  </div>
+
+  <!-- TOPICS -->
+  <div class="card" id="topicsCard">
+    <h2>Topics</h2>
+    <div class="tiny" id="addTopicHint">Chats you log are grouped by topic — across chats and across LLMs. Create a topic here or when prompted in a chat.</div>
+    <div class="row" style="margin-top:8px" id="addTopicRow">
+      <input type="text" id="newTopic" placeholder="New topic name" style="max-width:280px">
+      <button class="btn" id="addTopic">Add topic</button>
+    </div>
+    <ul class="topics" id="topicList"></ul>
+    <div class="msg" id="topicMsg"></div>
+  </div>
+
+  <!-- CONTEXTS (read-only, set by the study coordinator) -->
+  <div class="card" id="contextsCard">
+    <h2>Learning contexts</h2>
+    <div class="tiny">When you log a chat you also say what you were using it for. Your study coordinator sets these options.</div>
+    <ul class="topics" id="contextList"></ul>
+  </div>
+
+  <!-- MY DATA -->
+  <div class="card" id="dataCard">
+    <h2>My data</h2>
+    <div class="tiny">Everything recorded under your participant ID. You can view a sample and download your complete data.</div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="loadData">Load my data</button>
+      <button class="btn" id="dlCsv">Download CSV</button>
+      <button class="btn" id="dlJson">Download JSON</button>
+    </div>
+    <div class="msg" id="dataMsg"></div>
+    <div id="dataStats" class="tiny"></div>
+    <div style="overflow:auto;max-height:340px"><table id="dataTable" class="hide"></table></div>
+  </div>
+
+  <!-- MAINTENANCE -->
+  <div class="card">
+    <h2>Local queue</h2>
+    <div class="row">
+      <span class="tiny">Sent: <b id="s-sent">0</b> · Queued locally: <b id="s-pending">0</b></span>
+    </div>
+    <div class="row">
+      <button class="btn" id="flush">Send queued now</button>
+      <button class="btn danger" id="wipe">Clear local queue</button>
+    </div>
+    <div class="msg" id="dmsg"></div>
+  </div>
+
+  <script src="options.js"></script>
+</div></body></html>
